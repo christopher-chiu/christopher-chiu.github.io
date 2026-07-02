@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#ffffff"/>
+  <!-- Cash App -->
+  <g transform="translate(230 250)">
+    <rect x="-85" y="-85" width="170" height="170" rx="40" fill="#00D632"/>
+    <text x="0" y="4" font-family="Helvetica, Arial, sans-serif" font-size="120" font-weight="700"
+          fill="#ffffff" text-anchor="middle" dominant-baseline="central">$</text>
+  </g>
+  <!-- × -->
+  <text x="400" y="250" font-family="Helvetica, Arial, sans-serif" font-size="72" font-weight="600"
+        fill="#a1a1aa" text-anchor="middle" dominant-baseline="central">×</text>
+  <!-- Square -->
+  <g transform="translate(570 250)">
+    <rect x="-85" y="-85" width="170" height="170" rx="40" fill="#18181b"/>
+    <rect x="-32" y="-32" width="64" height="64" rx="12" fill="#ffffff"/>
+  </g>
+</svg>

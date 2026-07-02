@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#ffffff"/>
+  <!-- terminal window -->
+  <rect x="140" y="80" width="520" height="340" rx="18" fill="#18181b"/>
+  <!-- traffic lights -->
+  <circle cx="176" cy="114" r="7" fill="#ff5f56"/>
+  <circle cx="200" cy="114" r="7" fill="#ffbd2e"/>
+  <circle cx="224" cy="114" r="7" fill="#27c93f"/>
+  <!-- prompt -->
+  <text x="172" y="170" font-family="Menlo, Consolas, monospace" font-size="21" fill="#4ade80">$</text>
+  <text x="192" y="170" font-family="Menlo, Consolas, monospace" font-size="21" fill="#e4e4e7">finance-bot import statement.pdf</text>
+  <text x="172" y="205" font-family="Menlo, Consolas, monospace" font-size="19" fill="#71717a">✓ 128 transactions categorized</text>
+  <!-- spending bars -->
+  <g font-family="Menlo, Consolas, monospace" font-size="18" fill="#a1a1aa">
+    <text x="172" y="262">dining</text>
+    <rect x="310" y="246" width="240" height="18" rx="4" fill="#4ade80"/>
+    <text x="172" y="300">groceries</text>
+    <rect x="310" y="284" width="185" height="18" rx="4" fill="#22d3ee"/>
+    <text x="172" y="338">transit</text>
+    <rect x="310" y="322" width="120" height="18" rx="4" fill="#a78bfa"/>
+    <text x="172" y="376">other</text>
+    <rect x="310" y="360" width="70" height="18" rx="4" fill="#52525b"/>
+  </g>
+</svg>

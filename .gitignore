@@ -1,0 +1,26 @@
+.idea/
+*.iml
+
+node_modules/
+dist/
+*.tsbuildinfo
+*.log
+
+# The repo is public, so the LaTeX resume source stays local — it contains a
+# phone number we don't want exposed. Only the exported public/resume.pdf ships.
+resume/*.tex
+resume/*.pdf
+resume/*.zip
+
+# LaTeX build artifacts
+*.aux
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+
+# macOS
+.DS_Store
+
+# Claude Code local config
+.claude/
