@@ -32,22 +32,34 @@ function MailIcon() {
   )
 }
 
+function ChessKnightIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden fill="currentColor">
+      <path d="M19,22H5V20H19V22M13,2V2C11.75,2 10.58,2.62 9.89,3.66L7,8L9,10L11,7V9C11,9 5.42,11.5 5,16C4.96,16.37 5,18 5,18H19C19,18 19.96,10.62 17,6C15.53,3.69 14.5,2 13,2Z" />
+    </svg>
+  )
+}
+
 export default function Home() {
   return (
     <section className="hero">
       <p className="eyebrow">Software Engineer · Builder · Artist</p>
       <h1>
-        Hi, I’m Christopher. I build scalable backend systems — and tell
-        stories with data and drawings.
+        Hey, I’m Christopher. I build{' '}
+        <span className="grad-text">scalable backend systems</span> — and tell
+        stories with <span className="wavy">data and drawings</span>.
       </h1>
       <p className="lede">
         I’m a software engineer with over five years of experience, currently
-        at StackAdapt in Toronto. Previously at Square, I built the pricing
-        and cost platform behind every payment the company processed. I’m
+        at StackAdapt in Toronto, where I’m on a marketing tech team building
+        integrations with walled gardens. Previously at Square, I built the
+        pricing and cost platform behind every payment the company processed. I’m
         drawn to fintech, but
         what drives me most is solving hard problems and leveraging AI to
-        solve them faster. I hold a Masters in Applied Data Science (Victoria) and a double degree in Computer Science
-        (Waterloo) and Business Administration (Laurier).
+        solve them faster. I hold a Masters in Applied Data Science
+        (University of Victoria) and a double degree in Computer Science
+        (University of Waterloo) and Business Administration (Wilfrid Laurier
+        University).
       </p>
       <div className="icon-links">
         <a href={contact.github} aria-label="GitHub" title="GitHub">
@@ -67,9 +79,7 @@ export default function Home() {
           aria-label="Chess.com"
           title="Chess.com — challenge me"
         >
-          <span className="chess-glyph" aria-hidden>
-            ♞
-          </span>
+          <ChessKnightIcon />
         </a>
       </div>
     </section>

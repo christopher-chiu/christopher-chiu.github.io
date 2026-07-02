@@ -6,9 +6,13 @@
   --text: #18181b;
   --muted: #71717a;
   --faint: #e4e4e7;
-  --accent: #1d4ed8;
-  --accent-soft: #eff4ff;
+  --accent: #4f46e5;
+  --accent-2: #06b6d4;
+  --grad: linear-gradient(100deg, var(--accent), var(--accent-2));
+  --accent-soft: #eef2ff;
   --surface: #fafafa;
+  --dot: #c3c3cb;
+  --card-shadow: 0 12px 32px rgba(24, 24, 27, 0.1);
 
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
@@ -22,9 +26,12 @@
     --text: #ededf0;
     --muted: #9d9da8;
     --faint: #2a2a30;
-    --accent: #7ba3ff;
-    --accent-soft: #1a2236;
+    --accent: #818cf8;
+    --accent-2: #22d3ee;
+    --accent-soft: #1c2140;
     --surface: #18181c;
+    --dot: #383843;
+    --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   }
 }
 
@@ -107,12 +114,22 @@ button {
    Layout chrome
    --------------------------------------------------------------------------- */
 .site-header {
-  max-width: var(--w-wide);
+  position: sticky;
+  top: 0;
+  z-index: 40;
   width: 100%;
+  padding: 0.85rem 1.5rem;
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.header-inner {
+  max-width: var(--w-wide);
   margin: 0 auto;
-  padding: 1.5rem 1.5rem 0;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
@@ -122,6 +139,14 @@ button {
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--text);
+}
+
+.site-header .wordmark:hover {
+  text-decoration: none;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .site-nav {
@@ -134,11 +159,31 @@ button {
   color: var(--muted);
   font-size: 0.925rem;
   font-weight: 500;
+  position: relative;
+}
+
+.site-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--grad);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
 }
 
 .site-nav a:hover {
   color: var(--text);
   text-decoration: none;
+}
+
+.site-nav a:hover::after,
+.site-nav a.active::after {
+  transform: scaleX(1);
 }
 
 .site-nav a.active {
@@ -152,12 +197,25 @@ button {
   flex-direction: column;
 }
 
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 main {
   max-width: var(--w-prose);
   margin: 0 auto;
   padding: 3.5rem 1.5rem 5rem;
   width: 100%;
   flex: 1;
+  animation: page-in 0.35s ease both;
+  counter-reset: rsec;
 }
 
 main.wide {
@@ -169,6 +227,23 @@ main.home {
   display: flex;
   padding-top: 1rem;
   padding-bottom: 1.5rem;
+  position: relative;
+}
+
+/* Dot-grid backdrop behind the hero, fading out toward the content */
+main.home::before {
+  content: '';
+  position: absolute;
+  inset: 0 -6rem;
+  background-image: radial-gradient(var(--dot) 1.4px, transparent 1.4px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 95% 85% at 42% 42%, black 20%, transparent 82%);
+  mask-image: radial-gradient(ellipse 95% 85% at 42% 42%, black 20%, transparent 82%);
+  pointer-events: none;
+}
+
+main.home > * {
+  position: relative;
 }
 
 .site-footer {
@@ -269,6 +344,50 @@ main.home {
   margin-bottom: 1.25rem;
 }
 
+/* Gradient-inked key phrase in the headline */
+.grad-text {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hand-drawn-feeling wavy underline — the artist's mark */
+.wavy {
+  text-decoration: underline wavy var(--accent-2);
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.18em;
+  text-decoration-skip-ink: none; /* keep the wave continuous under descenders (g, y) */
+}
+
+/* Staggered entrance for the hero */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero > * {
+  animation: fade-up 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.hero > *:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.hero > *:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.hero > *:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
 .hero .lede {
   font-size: clamp(1.05rem, 1.4vh + 0.6rem, 1.2rem);
 }
@@ -303,7 +422,8 @@ main.home {
 /* Compact home on short viewports so the first page never scrolls. */
 @media (max-height: 720px) {
   .site-header {
-    padding-top: 1rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
   }
 
   main.home {
@@ -363,11 +483,6 @@ main.home {
 .icon-links svg {
   width: 26px;
   height: 26px;
-}
-
-.chess-glyph {
-  font-size: 32px;
-  line-height: 1;
 }
 
 .home-section {
@@ -432,6 +547,7 @@ main.home {
 
 .resume-section {
   margin-top: 3rem;
+  counter-increment: rsec;
 }
 
 .resume-section > h2 {
@@ -440,8 +556,43 @@ main.home {
   margin-bottom: 1.5rem;
 }
 
+/* Editorial section numbering: 01 — Experience */
+.resume-section > h2::before {
+  content: counter(rsec, decimal-leading-zero);
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 0.8em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  margin-right: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+/* Timeline rail connecting entries within a section */
 .entry {
-  margin-bottom: 2rem;
+  position: relative;
+  margin-bottom: 0;
+  padding-bottom: 2rem;
+  padding-left: 1.4rem;
+  border-left: 1px solid var(--faint);
+}
+
+.entry:last-child {
+  padding-bottom: 0.5rem;
+}
+
+.entry::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 0.45rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--grad);
+  box-shadow: 0 0 0 3px var(--bg);
 }
 
 .entry-head {
@@ -523,6 +674,13 @@ main.home {
   background: var(--surface);
   display: flex;
   flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow);
+  border-color: transparent;
 }
 
 .project-card .thumb {
@@ -530,6 +688,11 @@ main.home {
   object-fit: cover;
   width: 100%;
   border-bottom: 1px solid var(--faint);
+  transition: transform 0.4s ease;
+}
+
+.project-card:hover .thumb {
+  transform: scale(1.04);
 }
 
 .project-card .thumb-placeholder {
@@ -677,4 +840,21 @@ main.home {
   padding: 3rem 1.5rem;
   text-align: center;
   color: var(--muted);
+}
+
+/* ---------------------------------------------------------------------------
+   Accessibility: respect reduced-motion preferences
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
 }

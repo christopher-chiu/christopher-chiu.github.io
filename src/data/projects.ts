@@ -92,4 +92,16 @@ export const projects: Project[] = [
     image: '/images/doushouqi-square.png',
     link: { label: 'GitHub', url: 'https://github.com/christopher-chiu/JungleChess' },
   },
+  {
+    title: 'Pan Am Public Art Project',
+    date: '2015',
+    year: '2015',
+    tags: ['Public Art', 'Visual Arts'],
+    description:
+      'Public art celebrating the TO2015 Pan Am Games — one of eight Unionville High School student artists who designed street stencils and traffic-box wraps installed around the Markham Pan Am Centre.',
+    link: {
+      label: 'City of Markham',
+      url: 'https://www.markham.ca/arts-culture-library/public-art/pan-am-public-art-project',
+    },
+  },
 ]

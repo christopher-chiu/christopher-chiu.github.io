@@ -25,22 +25,24 @@ export default function Layout() {
   return (
     <div className="site">
       <header className="site-header">
-        <Link to="/" className="wordmark">
-          Christopher Chiu
-        </Link>
-        <nav className="site-nav">
-          {navItems.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) => (isActive ? 'active' : '')}
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
+        <div className="header-inner">
+          <Link to="/" className="wordmark">
+            Christopher Chiu
+          </Link>
+          <nav className="site-nav">
+            {navItems.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) => (isActive ? 'active' : '')}
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+        </div>
       </header>
-      <main className={mainClass}>
+      <main className={mainClass} key={pathname}>
         <Outlet />
       </main>
       <footer className="site-footer">
