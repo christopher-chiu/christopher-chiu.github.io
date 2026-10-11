@@ -15,6 +15,8 @@ There are **two versions** of the resume, updated separately:
 2. Compile it:
    - **Overleaf**: paste/upload `main.tex`, then download the PDF, or
    - **Locally**: `latexmk -pdf main.tex` (build artifacts here are gitignored).
+     - Install BasicTeX if needed. `brew install --cask basictex`
+     - Install the extra packages. `sudo tlmgr update --self && sudo tlmgr install latexmk titlesec marvosym enumitem preprint`
 3. Save the result as **`public/resume.pdf`** (overwrite the old one).
    The PDF *is* public once pushed — export a version without your phone number
    for the website if you'd rather not expose it there either.

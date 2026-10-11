@@ -45,9 +45,7 @@ export default function Home() {
     <section className="hero">
       <p className="eyebrow">Software Engineer · Builder · Artist</p>
       <h1>
-        Hey, I’m Christopher. I build{' '}
-        <span className="grad-text">scalable backend systems</span> — and tell
-        stories with <span className="wavy">data and drawings</span>.
+        Hey, I’m Christopher.
       </h1>
       <p className="lede">
         I’m a software engineer with over five years of experience, currently
