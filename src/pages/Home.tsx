@@ -48,8 +48,8 @@ export default function Home() {
         Hey, I’m Christopher.
       </h1>
       <p className="lede">
-        I’m a software engineer with over five years of experience, currently
-        at StackAdapt in Toronto, where I’m on a marketing tech team building
+        I’m a software engineer with five years of experience, plus six
+        internships, currently at StackAdapt in Toronto, where I’m on a marketing tech team building
         integrations with walled gardens. Previously at Square, I built the
         pricing and cost platform behind every payment the company processed. I’m
         drawn to fintech, but
