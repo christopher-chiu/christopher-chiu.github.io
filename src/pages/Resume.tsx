@@ -58,25 +58,6 @@ export default function Resume() {
       </div>
 
       <section className="resume-section">
-        <h2>Technical Skills</h2>
-        <dl className="skills-grid">
-          {Object.entries(skills).map(([category, list]) => (
-            <div key={category} style={{ display: 'contents' }}>
-              <dt>{category}</dt>
-              <dd>{list}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <section className="resume-section">
-        <h2>Education</h2>
-        {education.map((e) => (
-          <EntryBlock key={e.org} entry={e} />
-        ))}
-      </section>
-
-      <section className="resume-section">
         <h2>Experience</h2>
         {experience.map((e) => (
           <EntryBlock key={`${e.org}-${e.dates}`} entry={e} />
@@ -94,6 +75,25 @@ export default function Resume() {
         <h2>Projects</h2>
         {resumeProjects.map((e) => (
           <EntryBlock key={e.title} entry={e} />
+        ))}
+      </section>
+
+      <section className="resume-section">
+        <h2>Technical Skills</h2>
+        <dl className="skills-grid">
+          {Object.entries(skills).map(([category, list]) => (
+            <div key={category} style={{ display: 'contents' }}>
+              <dt>{category}</dt>
+              <dd>{list}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="resume-section">
+        <h2>Education</h2>
+        {education.map((e) => (
+          <EntryBlock key={e.org} entry={e} />
         ))}
       </section>
 

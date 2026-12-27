@@ -61,7 +61,10 @@ export const experience: ResumeEntry[] = [
     location: 'Toronto, ON',
     dates: 'May 2026 – Present',
     highlights: ['Go (golang)', 'Temporal', 'Redis', 'TiDB', 'Prometheus'],
-    bullets: [],
+    bullets: [
+      'Designed the shared audience-sync interface that external ad-platform integrations build on, and shipped the first adapter (OpenAI) and audience sync in Go and Temporal. Drove requirements across product and partner teams.',
+      'Led the migration of the email orchestration pipeline to Temporal and owned the production cutover, running 3,000 campaigns in the first month.',
+    ],
   },
   {
     title: 'Software Engineer',
